@@ -5,7 +5,7 @@ import {
   ArrowLeft, CheckCircle2, Award, Star, MessageCircle, Phone, BookOpen,
   ChevronRight, Zap, Users, Brain, Target, Quote, Calendar, TrendingUp, Shield,
   Mic2, Sparkles, Heart, Presentation, ArrowRight, Building, Mail, Maximize2,
-  Clock, ShieldCheck, ExternalLink, Download, FileText
+  Clock, ShieldCheck, ExternalLink, Download, FileText, Eye
 } from 'lucide-react';
 import { fetchInstructorBySlug } from '../services/instructors';
 import { fetchCourses } from '../services/courses';
@@ -625,6 +625,7 @@ const DrSoDetail: React.FC<{ speaker: Instructor, taughtCourses: Course[] }> = (
 
 const DenMasterFaDetail: React.FC<{ speaker: Instructor, taughtCourses: Course[] }> = ({ speaker }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [showPortfolioPreview, setShowPortfolioPreview] = useState(false);
 
   return (
     <div className="bg-[#FFFFFF] min-h-screen text-[#111827] overflow-x-hidden pb-20">
@@ -714,6 +715,14 @@ const DenMasterFaDetail: React.FC<{ speaker: Instructor, taughtCourses: Course[]
                 >
                   <MessageCircle className="w-4 h-4 text-[#06C755]" />
                   LINE: {CONTACT_INFO.line}
+                </a>
+
+                <a
+                  href="#portfolio-resource"
+                  className="bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/40 text-[#F59E0B] px-6 py-4 rounded-2xl font-bold text-sm inline-flex items-center gap-2 transition-all nav-font"
+                >
+                  <FileText className="w-4 h-4" />
+                  Portfolio PDF
                 </a>
               </div>
             </div>
@@ -882,7 +891,7 @@ const DenMasterFaDetail: React.FC<{ speaker: Instructor, taughtCourses: Course[]
       </section>
 
       {/* ── 3. DOWNLOAD & RESOURCE CENTER ── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <section id="portfolio-resource" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 scroll-mt-24">
         <div className="bg-gradient-to-br from-[#111827] via-[#0F2557] to-[#111827] rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#2563EB]/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F59E0B]/10 rounded-full blur-3xl pointer-events-none" />
@@ -897,8 +906,88 @@ const DenMasterFaDetail: React.FC<{ speaker: Instructor, taughtCourses: Course[]
                 ดาวน์โหลดเอกสารประวัติ & Portfolio
               </h2>
               <p className="text-gray-300 text-xs sm:text-sm font-light leading-relaxed">
-                ดาวน์โหลดไฟล์เอกสารทางการ สำหรับนำเสนอผู้บริหาร คณะกรรมการจัดซื้อ หรือฝ่ายพัฒนาบุคลากร (HRD) ผ่าน Google Drive
+                เปิดดูตัวอย่างและดาวน์โหลดไฟล์เอกสารทางการ สำหรับนำเสนอผู้บริหาร คณะกรรมการจัดซื้อ หรือฝ่ายพัฒนาบุคลากร (HRD)
               </p>
+            </div>
+
+            {/* Featured Official Portfolio PDF */}
+            <div className="max-w-4xl mx-auto mb-6 bg-gradient-to-r from-[#F59E0B]/15 via-white/10 to-[#2563EB]/15 border border-[#F59E0B]/40 rounded-3xl p-6 sm:p-8 backdrop-blur-sm">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2">
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-[#F59E0B] text-[#111827] px-3 py-1 rounded-full">
+                      Official Portfolio PDF
+                    </span>
+                    <span className="text-xs text-gray-300 font-medium">
+                      PDF • 12.8 MB
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-white nav-font">
+                    Portfolio ครูเด่น มาสเตอร์ฟา (ฉบับสมบูรณ์)
+                  </h3>
+                  <p className="text-gray-300 text-xs sm:text-sm font-light leading-relaxed max-w-xl">
+                    แฟ้มสะสมผลงาน ประวัติวิทยากร กรอบแนวคิดการเรียนรู้ องค์กรลูกค้า และภาพบรรยากาศการอบรม — เปิดอ่านออนไลน์หรือดาวน์โหลดเก็บไว้ได้ทันที
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                  <a
+                    href="/docs/portfolio-den-masterfa.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-premium bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] py-3 px-6 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    เปิดดู Portfolio (PDF)
+                  </a>
+                  <a
+                    href="/docs/portfolio-den-masterfa.pdf"
+                    download="Portfolio_ครูเด่น_มาสเตอร์ฟา.pdf"
+                    className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white py-3 px-6 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+                  >
+                    <Download className="w-4 h-4" />
+                    ดาวน์โหลด PDF
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowPortfolioPreview((prev) => !prev)}
+                    className="bg-white/10 hover:bg-white/20 border border-white/20 text-white py-2.5 px-6 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <Eye className="w-4 h-4 text-[#60A5FA]" />
+                    {showPortfolioPreview ? 'ซ่อนตัวอย่างเอกสาร' : 'แสดงตัวอย่างบนหน้านี้'}
+                  </button>
+                </div>
+              </div>
+
+              {showPortfolioPreview && (
+                <div className="mt-6 pt-6 border-t border-white/15">
+                  <iframe
+                    src="/docs/portfolio-den-masterfa.pdf#view=FitH"
+                    title="Portfolio ครูเด่น มาสเตอร์ฟา"
+                    className="w-full h-[520px] sm:h-[680px] rounded-2xl border border-white/20 bg-white"
+                  />
+                  <p className="text-[11px] text-gray-400 text-center mt-3">
+                    หากเบราว์เซอร์บนมือถือไม่แสดงตัวอย่างอัตโนมัติ สามารถกดปุ่ม{' '}
+                    <a
+                      href="/docs/portfolio-den-masterfa.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#F59E0B] underline font-semibold"
+                    >
+                      เปิดดู Portfolio (PDF)
+                    </a>{' '}
+                    หรือ{' '}
+                    <a
+                      href="/docs/portfolio-den-masterfa.pdf"
+                      download="Portfolio_ครูเด่น_มาสเตอร์ฟา.pdf"
+                      className="text-[#60A5FA] underline font-semibold"
+                    >
+                      ดาวน์โหลดไฟล์
+                    </a>{' '}
+                    ได้โดยตรง
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">

@@ -47,32 +47,44 @@ const navItems: NavItem[] = [
   },
   {
     name: 'โซลูชัน',
-    path: '/services',
+    path: '/in-house-training',
     icon: <Target className="w-4 h-4" />,
     submenu: [
       {
-        name: 'Leadership Transformation',
-        path: '/services#leadership',
-        icon: <IconLeadership className="w-4 h-4" />,
-        description: 'พัฒนาภาวะผู้นำเพื่อการเปลี่ยนแปลง',
-      },
-      {
-        name: 'People & Team Synergy',
-        path: '/services#people-team',
-        icon: <IconTeamSynergy className="w-4 h-4" />,
-        description: 'ทลาย Silo & เสริมพลังทีมงาน',
-      },
-      {
-        name: 'Organization Culture',
-        path: '/services#culture',
-        icon: <IconGrowthCulture className="w-4 h-4" />,
-        description: 'สร้างวัฒนธรรม Growth Mindset',
-      },
-      {
-        name: 'Customized In-house Solutions',
-        path: '/services#customized',
+        name: 'รับจัดอบรม In-house Training',
+        path: '/in-house-training',
         icon: <IconCustomArchitecture className="w-4 h-4" />,
-        description: 'ออกแบบหลักสูตรจาก TNA เฉพาะองค์กร',
+        description: 'ออกแบบการเรียนรู้เฉพาะองค์กร',
+      },
+      {
+        name: 'Leadership Development',
+        path: '/leadership-development',
+        icon: <IconLeadership className="w-4 h-4" />,
+        description: 'พัฒนาผู้นำเพื่อการเปลี่ยนแปลง',
+      },
+      {
+        name: 'Team Building & Synergy',
+        path: '/team-building',
+        icon: <IconTeamSynergy className="w-4 h-4" />,
+        description: 'ทลาย Silo & สร้างพลังทีมงาน',
+      },
+      {
+        name: 'Communication Training',
+        path: '/communication-training',
+        icon: <MessageCircle className="w-4 h-4" />,
+        description: 'ทักษะการสื่อสาร & Empathy',
+      },
+      {
+        name: 'Facilitator Training',
+        path: '/facilitator-training',
+        icon: <IconFacilitatorMastery className="w-4 h-4" />,
+        description: 'พัฒนาทักษะวิทยากร & กระบวนกร',
+      },
+      {
+        name: 'Executive Coaching & OD',
+        path: '/od-consulting',
+        icon: <IconGrowthCulture className="w-4 h-4" />,
+        description: 'ที่ปรึกษาองค์กร & โค้ชผู้บริหาร',
       },
       {
         name: 'CEO Speechfulness',

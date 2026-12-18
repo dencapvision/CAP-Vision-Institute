@@ -178,62 +178,76 @@ const DropdownPanel: React.FC<{
   items: SubItem[];
   alignRight?: boolean;
   onItemClick: (path: string, external?: boolean) => void;
-}> = ({ items, alignRight, onItemClick }) => (
-  <div
-    className={`absolute top-[calc(100%-2px)] min-w-[290px] bg-white shadow-2xl rounded-2xl border border-gray-100 p-3 z-50 ${alignRight ? 'right-0' : 'left-0'}`}
-    style={{ animation: 'dropIn 0.18s cubic-bezier(0.16,1,0.3,1) both' }}
-  >
-    <div className="grid gap-1">
-      {items.map((sub) => {
-        const inner = (
-          <div className="flex items-start gap-3 p-3 rounded-xl transition-all duration-200 group hover:bg-gray-50 cursor-pointer">
-            <div className="w-8 h-8 flex-shrink-0 bg-blue-50/80 group-hover:bg-blue-100/60 rounded-lg flex items-center justify-center mt-0.5">
-              {sub.icon}
+}> = ({ items, alignRight, onItemClick }) => {
+  const splitIndex = items.findIndex((s) => Boolean(s.sectionLabel));
+  const hasTwoColumns = splitIndex !== -1;
+  const primaryItems = hasTwoColumns ? items.slice(0, splitIndex) : items;
+  const specialItems = hasTwoColumns ? items.slice(splitIndex) : [];
+  const specialLabel = hasTwoColumns ? items[splitIndex]?.sectionLabel : undefined;
+
+  const renderItem = (sub: SubItem) => {
+    const inner = (
+      <div className="flex items-start gap-3 p-3 rounded-xl transition-all duration-200 group hover:bg-gray-50 cursor-pointer">
+        <div className="w-8 h-8 flex-shrink-0 bg-blue-50/80 group-hover:bg-blue-100/60 rounded-lg flex items-center justify-center mt-0.5">
+          {sub.icon}
+        </div>
+        <div className="flex flex-col min-w-0">
+          <span className="text-[13px] font-bold text-[#111827] group-hover:text-[#2563EB] nav-font whitespace-nowrap flex items-center gap-1.5">
+            {sub.name}
+            {sub.external && <ExternalLink className="w-3 h-3 text-gray-400 flex-shrink-0" />}
+          </span>
+          {sub.description && (
+            <span className="text-[11px] text-gray-500 font-medium mt-0.5">{sub.description}</span>
+          )}
+        </div>
+      </div>
+    );
+
+    return sub.external ? (
+      <a
+        key={sub.name}
+        href={sub.path}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => onItemClick(sub.path, true)}
+      >
+        {inner}
+      </a>
+    ) : (
+      <Link
+        key={sub.name}
+        to={sub.path}
+        onClick={() => onItemClick(sub.path, false)}
+      >
+        {inner}
+      </Link>
+    );
+  };
+
+  return (
+    <div
+      className={`absolute top-[calc(100%-2px)] ${hasTwoColumns ? 'min-w-[600px]' : 'min-w-[290px]'} bg-white shadow-2xl rounded-2xl border border-gray-100 p-3 z-50 ${alignRight ? 'right-0' : 'left-0'}`}
+      style={{ animation: 'dropIn 0.18s cubic-bezier(0.16,1,0.3,1) both' }}
+    >
+      <div className={`grid gap-1 ${hasTwoColumns ? 'grid-cols-2' : ''}`}>
+        {primaryItems.map(renderItem)}
+      </div>
+
+      {hasTwoColumns && specialItems.length > 0 && (
+        <div className="mt-2 pt-2.5 border-t border-gray-100">
+          {specialLabel && (
+            <div className="mb-1 px-3 text-[10px] font-bold tracking-wider text-amber-600 nav-font">
+              {specialLabel}
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-[13px] font-bold text-[#111827] group-hover:text-[#2563EB] nav-font whitespace-nowrap flex items-center gap-1.5">
-                {sub.name}
-                {sub.external && <ExternalLink className="w-3 h-3 text-gray-400 flex-shrink-0" />}
-              </span>
-              {sub.description && (
-                <span className="text-[11px] text-gray-500 font-medium mt-0.5">{sub.description}</span>
-              )}
-            </div>
+          )}
+          <div className="grid grid-cols-2 gap-1">
+            {specialItems.map(renderItem)}
           </div>
-        );
-
-        const linkEl = sub.external ? (
-          <a
-            href={sub.path}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => onItemClick(sub.path, true)}
-          >
-            {inner}
-          </a>
-        ) : (
-          <Link
-            to={sub.path}
-            onClick={() => onItemClick(sub.path, false)}
-          >
-            {inner}
-          </Link>
-        );
-
-        return (
-          <React.Fragment key={sub.name}>
-            {sub.sectionLabel && (
-              <div className="mt-1.5 mb-0.5 pt-2.5 px-3 border-t border-gray-100 text-[10px] font-bold tracking-wider text-amber-600 nav-font">
-                {sub.sectionLabel}
-              </div>
-            )}
-            {linkEl}
-          </React.Fragment>
-        );
-      })}
+        </div>
+      )}
     </div>
-  </div>
-);
+  );
+};
 
 // ===== MAIN COMPONENT =====
 const Header: React.FC = () => {

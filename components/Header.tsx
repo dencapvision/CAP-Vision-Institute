@@ -86,6 +86,19 @@ const navItems: NavItem[] = [
         icon: <IconGrowthCulture className="w-4 h-4" />,
         description: 'ที่ปรึกษาองค์กร & โค้ชผู้บริหาร',
       },
+      {
+        name: 'CEO Speechfulness',
+        path: '/ceo-speechfulness',
+        icon: <IconLeadership className="w-4 h-4" />,
+        description: 'Coaching พูด & สื่อสาร สำหรับผู้บริหาร',
+      },
+      {
+        name: 'The Facilitorium',
+        path: 'https://facilitorium.denmasterfa.com/',
+        icon: <IconFacilitatorMastery className="w-4 h-4" />,
+        external: true,
+        description: 'โรงเรียนวิทยากรและคลังเครื่องมือ Facilitator',
+      },
     ],
   },
   {

@@ -23,6 +23,7 @@ interface SubItem {
   icon?: React.ReactNode;
   external?: boolean;
   description?: string;
+  sectionLabel?: string;
 }
 interface NavItem {
   name: string;
@@ -91,6 +92,7 @@ const navItems: NavItem[] = [
         path: '/ceo-speechfulness',
         icon: <IconLeadership className="w-4 h-4" />,
         description: 'Coaching พูด & สื่อสาร สำหรับผู้บริหาร',
+        sectionLabel: 'โปรแกรมพิเศษ โดย ครูเด่น มาสเตอร์ฟา',
       },
       {
         name: 'The Facilitorium',
@@ -200,9 +202,8 @@ const DropdownPanel: React.FC<{
           </div>
         );
 
-        return sub.external ? (
+        const linkEl = sub.external ? (
           <a
-            key={sub.name}
             href={sub.path}
             target="_blank"
             rel="noreferrer"
@@ -212,12 +213,22 @@ const DropdownPanel: React.FC<{
           </a>
         ) : (
           <Link
-            key={sub.name}
             to={sub.path}
             onClick={() => onItemClick(sub.path, false)}
           >
             {inner}
           </Link>
+        );
+
+        return (
+          <React.Fragment key={sub.name}>
+            {sub.sectionLabel && (
+              <div className="mt-1.5 mb-0.5 pt-2.5 px-3 border-t border-gray-100 text-[10px] font-bold tracking-wider text-amber-600 nav-font">
+                {sub.sectionLabel}
+              </div>
+            )}
+            {linkEl}
+          </React.Fragment>
         );
       })}
     </div>
